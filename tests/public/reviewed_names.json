@@ -1,0 +1,188 @@
+{
+  "source": {
+    "THIRD-PARTY-NOTICES.txt": {
+      "purpose": "required notice",
+      "reason": "Third-party attribution heading",
+      "lines": [
+        {"text": "== beacn-lib (MIT) ==", "count": 1}
+      ]
+    },
+    "engine/Mix-Create-LICENSE.txt": {
+      "purpose": "required notice",
+      "reason": "Ships the pinned standalone license notice",
+      "lines": []
+    },
+    "engine/audiopassthru/include/ezEndpointIdentity.h": {
+      "purpose": "loop protection",
+      "reason": "Driver service and device recognition",
+      "lines": [
+        {"text": "enum class Driver { legacyDisplayName, unresolved, other, fxSound, beacn };", "count": 1},
+        {"text": "\tif (_wcsicmp(service, L\"BEACNUsbAudio\") == 0 || _wcsicmp(service, L\"BEACNUsbAudioks\") == 0)", "count": 1},
+        {"text": "\t\treturn Driver::beacn;", "count": 1},
+        {"text": "\t\t\treturn Driver::beacn;", "count": 1}
+      ]
+    },
+    "engine/audiopassthru/include/ezEndpointPolicy.h": {
+      "purpose": "loop protection",
+      "reason": "Loop endpoint suffix and policy rationale",
+      "lines": [
+        {"text": "//   - BEACN keeps the default on its \"System\" channel.", "count": 1},
+        {"text": "//   - BEACN \"Assignments\" sets a per-app output rule. Windows then tells the", "count": 1},
+        {"text": "// The engine then played its processed sound into a BEACN channel. BEACN sent it", "count": 1},
+        {"text": "constexpr const wchar_t* kMixerEndpointSuffix = L\"(BEACN Mix Create)\";", "count": 1},
+        {"text": "//   - Every BEACN Mix Create channel: BEACN mixes it into the listening device,", "count": 1}
+      ]
+    },
+    "engine/audiopassthru/src/sndDevices/sndDevicesImplementDeviceRules.cpp": {
+      "purpose": "loop protection",
+      "reason": "Why device selection excludes the loop endpoint",
+      "lines": [
+        {"text": "\t// as the default. On 2026-12-04 that put the engine output on a BEACN channel.", "count": 1}
+      ]
+    },
+    "engine/audiopassthru/src/sndDevices/sndDevicesSet.cpp": {
+      "purpose": "loop protection",
+      "reason": "Why selecting a device leaves the default unchanged",
+      "lines": [
+        {"text": "\t\t// A mixer (BEACN) owns the default. FxSound used SetDefaultEndpoint() here", "count": 1}
+      ]
+    },
+    "engine/audiopassthru/src/sndDevices/sndDevices_GetAll.cpp": {
+      "purpose": "loop protection",
+      "reason": "Why the virtual input is excluded from playback",
+      "lines": [
+        {"text": "\t\t// EZ Sound: a BEACN Mix Create channel is a mixer input, not an output.", "count": 1}
+      ]
+    },
+    "scripts/build.ps1": {
+      "purpose": "required notice",
+      "reason": "Ships and checks the pinned license",
+      "lines": [
+        {"text": "Copy-Item \"$repo/LICENSE\",\"$repo/README.md\",\"$repo/engine/Mix-Create-LICENSE.txt\",\"$repo/THIRD-PARTY-NOTICES.txt\",\"$juce/LICENSE.md\" $Output -Force", "count": 1},
+        {"text": "foreach ($notice in 'LICENSE','GPL-3.0.txt','LICENSE.md','Mix-Create-LICENSE.txt','THIRD-PARTY-NOTICES.txt','assets/Barlow-OFL.txt','assets/BarlowCondensed-OFL.txt','ezSound-source.zip') {", "count": 1}
+      ]
+    },
+    "src/DevicePickerCore.h": {
+      "purpose": "loop protection",
+      "reason": "Endpoint classification and picker regression fixtures",
+      "lines": [
+        {"text": "// (for example a BEACN Mix Create capture channel). That would make an echo loop.", "count": 1},
+        {"text": "            {\"game\",\"Game (BEACN Mix Create)\",true,false,true},", "count": 1},
+        {"text": "           {\"stream\",\"Stream Mix (BEACN Mix Create)\",true,false},", "count": 1},
+        {"text": "    expect(endpoint::formsLoop(L\"Game (BEACN Mix Create)\",false) && endpoint::formsLoop(L\"Stream Mix (BEACN Mix Create)\",false),", "count": 1},
+        {"text": "    expect(p.selectOutput(\"game\").isNotEmpty(),\"picker refuses a BEACN channel as the output\");", "count": 1}
+      ]
+    },
+    "src/EZDeviceBar.h": {
+      "purpose": "loop protection",
+      "reason": "Disabled loop endpoints in picker regression fixtures",
+      "lines": [
+        {"text": "    s.outs={{\"tv\",\"Living Room TV\",true,false,true},{\"game\",\"Game (BEACN Mix Create)\",true,false,true},{\"k32\",\"Sceptre K32\",true,false,true}};", "count": 1},
+        {"text": "    s.ins={{\"usbmic\",\"Microphone (USB Condenser Microphone)\",true,false},{\"stream\",\"Stream Mix (BEACN Mix Create)\",true,false}};", "count": 1},
+        {"text": "        expect(out.getNumItems()==3&&!out.isItemEnabled(2),\"output combo shows 3 items and the BEACN item is disabled\");", "count": 1},
+        {"text": "        expect(mic.getNumItems()==2&&!mic.isItemEnabled(2),\"mic combo shows 2 items and the BEACN item is disabled\");", "count": 1},
+        {"text": "        expect(s.output==\"tv\"&&s.saves.size()==1,\"the picker refuses a BEACN output chosen through the combo\");", "count": 1}
+      ]
+    },
+    "src/EZRouteCheck.h": {
+      "purpose": "loop protection",
+      "reason": "Driver reporting and route policy regression fixtures",
+      "lines": [
+        {"text": "    case endpoint::Driver::beacn: return \"beacn\";", "count": 1},
+        {"text": "    return driver==endpoint::Driver::fxSound || driver==endpoint::Driver::beacn;", "count": 1},
+        {"text": "    expect(formsLoop(L\"Game (BEACN Mix Create)\",false),\"a BEACN channel is a loop endpoint\");", "count": 1},
+        {"text": "    expect(formsLoop(L\"System (BEACN Mix Create)\",false),\"the BEACN System channel is a loop endpoint\");", "count": 1},
+        {"text": "        {L\"game\",       L\"Game (BEACN Mix Create)\",true,false},", "count": 1},
+        {"text": "        {L\"system\",     L\"System (BEACN Mix Create)\",true,false},", "count": 1},
+        {"text": "    // With the BEACN per-app rule the default is \"Game\". The old rule must select the loop endpoint,", "count": 1},
+        {"text": "    expect(old>=0 && formsLoop(pc[old].friendlyName,false),\"control: the old rule selects the BEACN channel\");", "count": 1},
+        {"text": "    expect(choose(pc,n,L\"game\",L\"tv\",L\"k32\").index<0,\"a saved BEACN endpoint is refused\");", "count": 1}
+      ]
+    },
+    "src/mic/MicChainSpec.h": {
+      "purpose": "required notice",
+      "reason": "Attribution for control ranges",
+      "lines": [
+        {"text": "// Ranges come from beacn-lib (see THIRD-PARTY-NOTICES.txt). Defaults are EZ choices.", "count": 1}
+      ]
+    },
+    "tests/package_notices.py": {
+      "purpose": "required notice",
+      "reason": "Checks license content and attribution",
+      "lines": [
+        {"text": "    \"Mix-Create-LICENSE.txt\": \"a051e90a8a556b6615e6b5e769d1e501fea9f97f9d71fc53b969bb409ae2f69d\",", "count": 1},
+        {"text": "    \"== beacn-lib (MIT) ==\",", "count": 1},
+        {"text": "        \"Mix-Create-LICENSE.txt\": (source / \"engine/Mix-Create-LICENSE.txt\").read_bytes(),", "count": 1}
+      ]
+    },
+    "tests/portable.py": {
+      "purpose": "required notice",
+      "reason": "Checks that the source ZIP includes the license",
+      "lines": [
+        {"text": "assert {\"LICENSE\", \"engine/Mix-Create-LICENSE.txt\", \"assets/Barlow-OFL.txt\", \"assets/BarlowCondensed-OFL.txt\", \"scripts/build.ps1\", \"tests/package_notices.py\", \"engine/fxsound/Source/Main.cpp\"} <= {n.replace(\"\\\\\", \"/\") for n in names}, \"source zip is incomplete\"", "count": 1}
+      ]
+    },
+    "tests/public/scan_names.py": {
+      "purpose": "scanner terms",
+      "reason": "Term definitions used by the literal byte scan",
+      "lines": [
+        {"text": "NAMES = (\"beacn\", \"Mix Create\", \"Mix-Create\", \"MixCreate\")", "count": 1}
+      ]
+    },
+    "tests/test_ezs013_a.cpp": {
+      "purpose": "loop protection",
+      "reason": "Driver identity and misleading display-name fixtures",
+      "lines": [
+        {"text": "            {L\"beacn-id\", mixerLabel, true, false, true", "count": 1},
+        {"text": "                , ez::endpoint::classifyDriver(L\"TUSBAUDIO_ENUM\\\\VID_33AE&PID_0007&MI_01&KS\\\\1\", L\"BEACNUsbAudioks\")", "count": 1},
+        {"text": "               choose(endpoints, 2, L\"beacn-id\", nullptr, nullptr).index == -1;", "count": 1},
+        {"text": "           fixture(L\"Renamed (BEACN Mix Create)\", L\"Renamed speaker\");", "count": 1},
+        {"text": "    const Candidate mixer{L\"beacn-id\", L\"Living room\", true, false, true,", "count": 1}
+      ]
+    },
+    "tests/test_ezs013_job4.cpp": {
+      "purpose": "loop protection",
+      "reason": "Misleading display-name fixture for playback preflight",
+      "lines": [
+        {"text": "    return snapshotWouldProbe({L\"physical\", L\"TV (BEACN Mix Create)\"}) &&", "count": 1}
+      ]
+    }
+  },
+  "package": {
+    "Mix-Create-LICENSE.txt": {
+      "purpose": "required notice",
+      "reason": "Ships the pinned standalone license notice",
+      "lines": []
+    },
+    "THIRD-PARTY-NOTICES.txt": {
+      "purpose": "required notice",
+      "reason": "Third-party attribution heading",
+      "lines": [
+        {"text": "== beacn-lib (MIT) ==", "count": 1}
+      ]
+    },
+    "ezSound.exe": {
+      "purpose": "loop protection",
+      "reason": "Compiled driver recognition, endpoint checks and their diagnostics",
+      "strings": [
+        {"encoding": "utf-16-le", "text": "BEACNUsbAudioks", "count": 1, "reason": "Driver service name. Matched against Windows device data to block an echo loop. Not drawn in the window."},
+        {"encoding": "utf-16-le", "text": "BEACNUsbAudio", "count": 1, "reason": "Driver service name. Matched against Windows device data to block an echo loop. Not drawn in the window."},
+        {"encoding": "utf-16-le", "text": "(BEACN Mix Create)", "count": 1, "reason": "Endpoint name suffix. Matched against Windows device data to block an echo loop. Not drawn in the window."},
+        {"encoding": "ascii", "text": "beacn", "count": 1, "reason": "Driver label in the route-check console report. Not drawn in the window."},
+        {"encoding": "utf-16-le", "text": "Game (BEACN Mix Create)", "count": 1, "reason": "Fixture device name inside an offline self-test. Not drawn in the window."},
+        {"encoding": "ascii", "text": "a BEACN channel is a loop endpoint", "count": 1, "reason": "Self-test check message, written to the console only."},
+        {"encoding": "utf-16-le", "text": "System (BEACN Mix Create)", "count": 1, "reason": "Fixture device name inside an offline self-test. Not drawn in the window."},
+        {"encoding": "ascii", "text": "the BEACN System channel is a loop endpoint", "count": 1, "reason": "Self-test check message, written to the console only."},
+        {"encoding": "ascii", "text": "a saved BEACN endpoint is refused", "count": 1, "reason": "Self-test check message, written to the console only."},
+        {"encoding": "ascii", "text": "control: the old rule selects the BEACN channel", "count": 1, "reason": "Self-test check message, written to the console only."},
+        {"encoding": "ascii", "text": "Game (BEACN Mix Create)", "count": 1, "reason": "Fixture device name inside an offline self-test. Not drawn in the window."},
+        {"encoding": "ascii", "text": "Stream Mix (BEACN Mix Create)", "count": 1, "reason": "Fixture device name inside an offline self-test. Not drawn in the window."},
+        {"encoding": "ascii", "text": "mic combo shows 2 items and the BEACN item is disabled", "count": 1, "reason": "Self-test check message, written to the console only."},
+        {"encoding": "ascii", "text": "output combo shows 3 items and the BEACN item is disabled", "count": 1, "reason": "Self-test check message, written to the console only."},
+        {"encoding": "ascii", "text": "the picker refuses a BEACN output chosen through the combo", "count": 1, "reason": "Self-test check message, written to the console only."},
+        {"encoding": "utf-16-le", "text": "Stream Mix (BEACN Mix Create)", "count": 1, "reason": "Fixture device name inside an offline self-test. Not drawn in the window."},
+        {"encoding": "ascii", "text": "picker refuses a BEACN channel as the output", "count": 1, "reason": "Self-test check message, written to the console only."}
+      ]
+    }
+  }
+}

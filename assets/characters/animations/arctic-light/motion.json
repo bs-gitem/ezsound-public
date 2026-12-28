@@ -1,0 +1,235 @@
+{
+  "schema": 1,
+  "theme_id": "arctic-light",
+  "character_id": "hare",
+  "character_name": "Snow Hare",
+  "palette_id": "light",
+  "palette_colors": [
+    "#263D61",
+    "#3D6598",
+    "#6CA9CC",
+    "#B9E5F4",
+    "#AE5787",
+    "#F5FBFF"
+  ],
+  "frame_size": [
+    16,
+    16
+  ],
+  "anchor": {
+    "point": [
+      8,
+      8
+    ],
+    "alignment": "center of character slot"
+  },
+  "atlas": {
+    "file": "atlas-16.png",
+    "size": [
+      80,
+      64
+    ],
+    "filter": "nearest",
+    "preview_file": "atlas-64.png",
+    "preview_scale": 4
+  },
+  "source_character": "characters/hare/character.json",
+  "source_palette_sheet": "characters/hare/sheet-16-light.png",
+  "event_help": {
+    "walk": "Fader movement, including flight and gliding on characters that move this way."
+  },
+  "author": "EZ Sound",
+  "licence": "AGPL-3.0",
+  "events": {
+    "idle": {
+      "label": "Sunward ear stretch",
+      "description": "Both ears splay toward the light before a quick nose twitch.",
+      "playback": "loop_while_active",
+      "reduced_motion_frame": 0,
+      "preview": "idle.gif",
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "duration_ms": 450
+        },
+        {
+          "rect": [
+            16,
+            0,
+            16,
+            16
+          ],
+          "duration_ms": 260
+        },
+        {
+          "rect": [
+            32,
+            0,
+            16,
+            16
+          ],
+          "duration_ms": 180
+        },
+        {
+          "rect": [
+            48,
+            0,
+            16,
+            16
+          ],
+          "duration_ms": 370
+        }
+      ]
+    },
+    "walk": {
+      "label": "Long snow bounds",
+      "description": "A loaded crouch pushes into a long, stretched arc and forward landing.",
+      "playback": "loop_while_active",
+      "reduced_motion_frame": 0,
+      "preview": "walk.gif",
+      "frames": [
+        {
+          "rect": [
+            0,
+            16,
+            16,
+            16
+          ],
+          "duration_ms": 100
+        },
+        {
+          "rect": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "duration_ms": 90
+        },
+        {
+          "rect": [
+            32,
+            16,
+            16,
+            16
+          ],
+          "duration_ms": 130
+        },
+        {
+          "rect": [
+            48,
+            16,
+            16,
+            16
+          ],
+          "duration_ms": 90
+        },
+        {
+          "rect": [
+            64,
+            16,
+            16,
+            16
+          ],
+          "duration_ms": 110
+        }
+      ]
+    },
+    "muted": {
+      "label": "Paws under chin",
+      "description": "The hare settles onto both paws and closes its eyes under splayed ears.",
+      "playback": "once_then_hold",
+      "reduced_motion_frame": 2,
+      "preview": "muted.gif",
+      "frames": [
+        {
+          "rect": [
+            0,
+            32,
+            16,
+            16
+          ],
+          "duration_ms": 160
+        },
+        {
+          "rect": [
+            16,
+            32,
+            16,
+            16
+          ],
+          "duration_ms": 220
+        },
+        {
+          "rect": [
+            32,
+            32,
+            16,
+            16
+          ],
+          "duration_ms": 650
+        },
+        {
+          "rect": [
+            48,
+            32,
+            16,
+            16
+          ],
+          "duration_ms": 210
+        }
+      ],
+      "hold_frame": 2
+    },
+    "clip": {
+      "label": "Daylight ear spring",
+      "description": "Wide ears snap upright and rebound outward as both front paws catch.",
+      "playback": "loop_while_active",
+      "reduced_motion_frame": 0,
+      "preview": "clip.gif",
+      "frames": [
+        {
+          "rect": [
+            0,
+            48,
+            16,
+            16
+          ],
+          "duration_ms": 70
+        },
+        {
+          "rect": [
+            16,
+            48,
+            16,
+            16
+          ],
+          "duration_ms": 100
+        },
+        {
+          "rect": [
+            32,
+            48,
+            16,
+            16
+          ],
+          "duration_ms": 110
+        },
+        {
+          "rect": [
+            48,
+            48,
+            16,
+            16
+          ],
+          "duration_ms": 160
+        }
+      ]
+    }
+  }
+}

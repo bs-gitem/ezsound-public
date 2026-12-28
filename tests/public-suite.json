@@ -1,0 +1,1095 @@
+{
+  "placeholders": "{exe} {pkg} {work} {tests} {python}",
+  "checks": [
+    {
+      "id": "build-id",
+      "command": "{exe}",
+      "args": [
+        "--build-id"
+      ],
+      "needs": [
+        "exe"
+      ],
+      "timeout": 20,
+      "expected": 0
+    },
+    {
+      "id": "startup-check",
+      "command": "{exe}",
+      "args": [
+        "--startup-check"
+      ],
+      "needs": [
+        "exe"
+      ],
+      "timeout": 60,
+      "expected": 0,
+      "note": "uses HKCU test key, not the real Run key"
+    },
+    {
+      "id": "mute-check",
+      "command": "{exe}",
+      "args": [
+        "--mixer",
+        "mute-check"
+      ],
+      "needs": [
+        "exe"
+      ],
+      "timeout": 70,
+      "expected": 0
+    },
+    {
+      "id": "rack-check",
+      "command": "{exe}",
+      "args": [
+        "--mixer",
+        "rack-check"
+      ],
+      "needs": [
+        "exe"
+      ],
+      "timeout": 70,
+      "expected": 0
+    },
+    {
+      "id": "equalizer-page-check",
+      "command": "{exe}",
+      "args": [
+        "--mixer",
+        "equalizer-page-check"
+      ],
+      "needs": [
+        "exe"
+      ],
+      "timeout": 70,
+      "expected": 0
+    },
+    {
+      "id": "rack-link-check",
+      "command": "{exe}",
+      "args": [
+        "--mixer",
+        "rack-link-check"
+      ],
+      "needs": [
+        "exe"
+      ],
+      "timeout": 70,
+      "expected": 0
+    },
+    {
+      "id": "ui-check",
+      "command": "{exe}",
+      "args": [
+        "--mixer",
+        "ui-check"
+      ],
+      "needs": [
+        "exe"
+      ],
+      "timeout": 70,
+      "expected": 0
+    },
+    {
+      "id": "theme-tokens",
+      "command": "{exe}",
+      "args": [
+        "--mixer",
+        "theme-tokens"
+      ],
+      "needs": [
+        "exe"
+      ],
+      "timeout": 70,
+      "expected": 0
+    },
+    {
+      "id": "ui-environment",
+      "command": "{exe}",
+      "args": [
+        "--mixer",
+        "ui-environment"
+      ],
+      "needs": [
+        "exe"
+      ],
+      "timeout": 70,
+      "expected": 0
+    },
+    {
+      "id": "mute-matrix-check",
+      "command": "{exe}",
+      "args": [
+        "--mixer",
+        "mute-matrix-check"
+      ],
+      "needs": [
+        "exe"
+      ],
+      "timeout": 70,
+      "expected": 0
+    },
+    {
+      "id": "release-version",
+      "command": "{python}",
+      "args": [
+        "-X",
+        "utf8",
+        "-B",
+        "{tests}\\test_release_version.py",
+        "{pkg}"
+      ],
+      "needs": [
+        "exe",
+        "python"
+      ],
+      "timeout": 70,
+      "expected": 0
+    },
+    {
+      "id": "zip-names",
+      "command": "{python}",
+      "args": [
+        "-X",
+        "utf8",
+        "-B",
+        "{tests}\\test_zip_names.py",
+        "{pkg}"
+      ],
+      "needs": [
+        "exe",
+        "python"
+      ],
+      "timeout": 120,
+      "expected": 0
+    },
+    {
+      "id": "label-check",
+      "command": "{exe}",
+      "args": [
+        "--mixer",
+        "label-check"
+      ],
+      "needs": [
+        "exe"
+      ],
+      "timeout": 70,
+      "expected": 0
+    },
+    {
+      "id": "source-audio-check",
+      "command": "{exe}",
+      "args": [
+        "--mixer",
+        "source-audio-check"
+      ],
+      "needs": [
+        "exe"
+      ],
+      "timeout": 70,
+      "expected": 0
+    },
+    {
+      "id": "dsp-transition-check",
+      "command": "{exe}",
+      "args": [
+        "--mixer",
+        "dsp-transition-check"
+      ],
+      "needs": [
+        "exe"
+      ],
+      "timeout": 70,
+      "expected": 0
+    },
+    {
+      "id": "meter-check",
+      "command": "{exe}",
+      "args": [
+        "--mixer",
+        "meter-check"
+      ],
+      "needs": [
+        "exe"
+      ],
+      "timeout": 70,
+      "expected": 0
+    },
+    {
+      "id": "app-route-check",
+      "command": "{exe}",
+      "args": [
+        "--mixer",
+        "app-route-check"
+      ],
+      "needs": [
+        "exe"
+      ],
+      "timeout": 70,
+      "expected": 0
+    },
+    {
+      "id": "app-route-ui-check",
+      "command": "{exe}",
+      "args": [
+        "--mixer",
+        "app-route-ui-check"
+      ],
+      "needs": [
+        "exe"
+      ],
+      "timeout": 70,
+      "expected": 0
+    },
+    {
+      "id": "app-route-rollback-check",
+      "command": "{exe}",
+      "args": [
+        "--mixer",
+        "app-route-rollback-check"
+      ],
+      "needs": [
+        "exe"
+      ],
+      "timeout": 70,
+      "expected": 0
+    },
+    {
+      "id": "selected-row-contrast-check",
+      "command": "{exe}",
+      "args": [
+        "--mixer",
+        "selected-row-contrast-check"
+      ],
+      "needs": [
+        "exe"
+      ],
+      "timeout": 70,
+      "expected": 0,
+      "note": "FE-1 fix1: selected row and Set gain text vs fill at least 4.5:1 on all 13 looks"
+    },
+    {
+      "id": "profile-check",
+      "command": "{exe}",
+      "args": [
+        "--mixer",
+        "profile-check"
+      ],
+      "needs": [
+        "exe"
+      ],
+      "timeout": 70,
+      "expected": 0
+    },
+    {
+      "id": "picker-check",
+      "command": "{exe}",
+      "args": [
+        "--mixer",
+        "picker-check"
+      ],
+      "needs": [
+        "exe"
+      ],
+      "timeout": 70,
+      "expected": 0
+    },
+    {
+      "id": "output-check",
+      "command": "{exe}",
+      "args": [
+        "--mixer",
+        "output-check"
+      ],
+      "needs": [
+        "exe"
+      ],
+      "timeout": 70,
+      "expected": 0
+    },
+    {
+      "id": "policy-check",
+      "command": "{exe}",
+      "args": [
+        "--mixer",
+        "policy-check"
+      ],
+      "needs": [
+        "exe"
+      ],
+      "timeout": 70,
+      "expected": 0
+    },
+    {
+      "id": "page-order-check",
+      "command": "{exe}",
+      "args": [
+        "--mixer",
+        "page-order-check"
+      ],
+      "needs": [
+        "exe"
+      ],
+      "timeout": 70,
+      "expected": 0
+    },
+    {
+      "id": "channeleq-check",
+      "command": "{exe}",
+      "args": [
+        "--mixer",
+        "channeleq-check"
+      ],
+      "needs": [
+        "exe"
+      ],
+      "timeout": 70,
+      "expected": 0
+    },
+    {
+      "id": "sidetone-check",
+      "command": "{exe}",
+      "args": [
+        "--mixer",
+        "sidetone-check"
+      ],
+      "needs": [
+        "exe"
+      ],
+      "timeout": 70,
+      "expected": 0
+    },
+    {
+      "id": "echo-check",
+      "command": "{exe}",
+      "args": [
+        "--mixer",
+        "echo-check"
+      ],
+      "needs": [
+        "exe"
+      ],
+      "timeout": 70,
+      "expected": 0
+    },
+    {
+      "id": "micchain-check",
+      "command": "{exe}",
+      "args": [
+        "--mixer",
+        "micchain-check"
+      ],
+      "needs": [
+        "exe"
+      ],
+      "timeout": 70,
+      "expected": 0
+    },
+    {
+      "id": "ui-render-check",
+      "command": "{exe}",
+      "args": [
+        "--mixer",
+        "ui-render-check"
+      ],
+      "needs": [
+        "exe"
+      ],
+      "timeout": 70,
+      "expected": 0
+    },
+    {
+      "id": "dsp-names-check",
+      "command": "{exe}",
+      "args": [
+        "--mixer",
+        "dsp-names-check"
+      ],
+      "needs": [
+        "exe"
+      ],
+      "timeout": 70,
+      "expected": 0
+    },
+    {
+      "id": "dsp-tab-check",
+      "command": "{exe}",
+      "args": [
+        "--mixer",
+        "dsp-tab-check"
+      ],
+      "needs": [
+        "exe"
+      ],
+      "timeout": 70,
+      "expected": 0
+    },
+    {
+      "id": "theme-check",
+      "command": "{exe}",
+      "args": [
+        "--mixer",
+        "theme-check",
+        "{work}"
+      ],
+      "needs": [
+        "exe"
+      ],
+      "timeout": 70,
+      "expected": 0
+    },
+    {
+      "id": "analyzer-check",
+      "command": "{exe}",
+      "args": [
+        "--mixer",
+        "analyzer-check",
+        "{work}"
+      ],
+      "needs": [
+        "exe"
+      ],
+      "timeout": 70,
+      "expected": 0
+    },
+    {
+      "id": "portable-py",
+      "command": "{python}",
+      "args": [
+        "-X",
+        "utf8",
+        "-B",
+        "{tests}\\portable.py",
+        "{pkg}"
+      ],
+      "needs": [
+        "exe",
+        "python"
+      ],
+      "timeout": 900,
+      "expected": 0
+    },
+    {
+      "id": "test-mixer",
+      "command": "{python}",
+      "args": [
+        "-X",
+        "utf8",
+        "-B",
+        "{tests}\\test_mixer.py",
+        "{pkg}"
+      ],
+      "needs": [
+        "exe",
+        "python"
+      ],
+      "timeout": 300,
+      "expected": 0
+    },
+    {
+      "id": "test-view-persist",
+      "command": "{python}",
+      "args": [
+        "-X",
+        "utf8",
+        "-B",
+        "{tests}\\test_view_persist.py",
+        "{pkg}"
+      ],
+      "needs": [
+        "exe",
+        "python"
+      ],
+      "timeout": 200,
+      "expected": 0
+    },
+    {
+      "id": "minimized-window",
+      "command": "{python}",
+      "args": [
+        "-X",
+        "utf8",
+        "-B",
+        "{tests}\\minimized_window.py",
+        "{pkg}\\ezSound.exe"
+      ],
+      "needs": [
+        "exe",
+        "python"
+      ],
+      "timeout": 200,
+      "expected": 0,
+      "note": "HKCU Software/EZSound-Test only"
+    },
+    {
+      "id": "panel-window",
+      "command": "{python}",
+      "args": [
+        "-X",
+        "utf8",
+        "-B",
+        "{tests}\\panel_window.py",
+        "{pkg}\\ezSound.exe",
+        "{work}"
+      ],
+      "needs": [
+        "exe",
+        "python"
+      ],
+      "timeout": 200,
+      "expected": 0,
+      "note": "isolated panel window; screenshots to work folder"
+    },
+    {
+      "id": "package-notices",
+      "command": "{python}",
+      "args": [
+        "-X",
+        "utf8",
+        "-B",
+        "{tests}\\package_notices.py",
+        "{pkg}"
+      ],
+      "needs": [
+        "exe",
+        "python"
+      ],
+      "timeout": 60,
+      "expected": 0
+    },
+    {
+      "id": "test-ezsb2-ops",
+      "command": "{python}",
+      "args": [
+        "-X",
+        "utf8",
+        "-B",
+        "{tests}\\test_ezsb2_ops.py",
+        "{pkg}"
+      ],
+      "needs": [
+        "exe",
+        "python",
+        "compiler"
+      ],
+      "timeout": 900,
+      "expected": 0,
+      "note": "compiles its own fixtures; needs EZSOUND_FX_SOURCE"
+    },
+    {
+      "id": "test-ezs013-offline-portable",
+      "command": "{python}",
+      "args": [
+        "-X",
+        "utf8",
+        "-B",
+        "{tests}\\test_ezs013_offline.py",
+        "portable",
+        "{pkg}"
+      ],
+      "needs": [
+        "exe",
+        "python"
+      ],
+      "timeout": 300,
+      "expected": 0
+    },
+    {
+      "id": "test-ezs013-offline-mixer",
+      "command": "{python}",
+      "args": [
+        "-X",
+        "utf8",
+        "-B",
+        "{tests}\\test_ezs013_offline.py",
+        "mixer",
+        "{pkg}"
+      ],
+      "needs": [
+        "exe",
+        "python"
+      ],
+      "timeout": 300,
+      "expected": 0
+    },
+    {
+      "id": "test-ezs013-selftest",
+      "command": "{python}",
+      "args": [
+        "-X",
+        "utf8",
+        "-B",
+        "-c",
+        "import sys,pathlib;sys.path.insert(0,sys.argv[1]);import test_ezs013_selftest as t;t.check_self_test(pathlib.Path(sys.argv[2]))",
+        "{tests}",
+        "{pkg}"
+      ],
+      "needs": [
+        "exe",
+        "python"
+      ],
+      "timeout": 240,
+      "expected": 0,
+      "note": "writes self-test.txt and an HKCU test key; runs in the copied package"
+    },
+    {
+      "id": "test-ez-presets",
+      "command": "{python}",
+      "args": [
+        "-X",
+        "utf8",
+        "-B",
+        "{tests}\\test_ez_presets.py"
+      ],
+      "needs": [
+        "python",
+        "compiler"
+      ],
+      "timeout": 300,
+      "expected": 0,
+      "note": "offline; compiles EZPresets.h against juce_core beside the FxSound checkout"
+    },
+    {
+      "id": "test-settings-rescue",
+      "command": "{python}",
+      "args": [
+        "-X",
+        "utf8",
+        "-B",
+        "{tests}\\test_settings_rescue.py"
+      ],
+      "needs": [
+        "python",
+        "compiler"
+      ],
+      "timeout": 600,
+      "expected": 0,
+      "note": "offline; compiles Settings.cpp against JUCE beside the FxSound checkout"
+    },
+    {
+      "id": "test-unknown-command",
+      "command": "{python}",
+      "args": [
+        "-X",
+        "utf8",
+        "-B",
+        "{tests}\\test_unknown_command.py",
+        "{exe}"
+      ],
+      "needs": [
+        "exe",
+        "python"
+      ],
+      "timeout": 60,
+      "expected": 0
+    },
+    {
+      "id": "test-project-files",
+      "command": "{python}",
+      "args": [
+        "-X",
+        "utf8",
+        "-B",
+        "{tests}\\test_project_files.py"
+      ],
+      "needs": [
+        "python"
+      ],
+      "timeout": 60,
+      "expected": 0
+    },
+    {
+      "id": "personal-mute-check",
+      "command": "{exe}",
+      "args": [
+        "--mixer",
+        "personal-mute-check"
+      ],
+      "needs": [
+        "exe"
+      ],
+      "timeout": 70,
+      "expected": 0,
+      "note": "new from lane B12; may FAIL on older builds"
+    },
+    {
+      "id": "panel-child-pid-reuse",
+      "command": "{python}",
+      "args": [
+        "-X",
+        "utf8",
+        "-B",
+        "{tests}\\test_panel_children.py"
+      ],
+      "needs": [
+        "python"
+      ],
+      "timeout": 30,
+      "expected": 0
+    },
+    {
+      "id": "app-route-expired-scope-check",
+      "command": "{exe}",
+      "args": [
+        "--mixer",
+        "app-route-expired-scope-check"
+      ],
+      "needs": [
+        "exe"
+      ],
+      "timeout": 30,
+      "expected": 0
+    },
+    {
+      "id": "registry-redirect-path-check",
+      "command": "{python}",
+      "args": [
+        "-X",
+        "utf8",
+        "-B",
+        "{tests}\\test_registry_redirect.py",
+        "{work}"
+      ],
+      "needs": [
+        "python",
+        "compiler"
+      ],
+      "timeout": 150,
+      "expected": 0
+    },
+    {
+      "id": "patch-check",
+      "command": "{exe}",
+      "args": [
+        "--mixer",
+        "patch-check"
+      ],
+      "needs": [
+        "exe"
+      ],
+      "timeout": 70,
+      "expected": 0
+    },
+    {
+      "id": "test-console-guard",
+      "command": "{python}",
+      "args": [
+        "-X",
+        "utf8",
+        "-B",
+        "{tests}\\test_console_guard.py",
+        "{pkg}"
+      ],
+      "needs": [
+        "exe",
+        "python"
+      ],
+      "timeout": 300,
+      "expected": 0,
+      "note": "every Console-building --mixer check refuses a missing or relative EZSOUND_DATA_DIR"
+    },
+    {
+      "id": "mixer-no-stdout",
+      "command": "{python}",
+      "args": [
+        "-X",
+        "utf8",
+        "-B",
+        "{tests}\\test_mixer_no_stdout.py",
+        "{exe}"
+      ],
+      "needs": [
+        "exe",
+        "python"
+      ],
+      "timeout": 70,
+      "expected": 0
+    },
+    {
+      "id": "control-inbox-ignored",
+      "command": "{python}",
+      "args": [
+        "-X",
+        "utf8",
+        "-B",
+        "{tests}\\test_control_inbox.py",
+        "{exe}",
+        "{work}\\inbox"
+      ],
+      "needs": [
+        "exe",
+        "python"
+      ],
+      "timeout": 70,
+      "expected": 0,
+      "note": "starts the window on an isolated desktop; no other EZ Sound may be running"
+    },
+    {
+      "id": "test-session-channel-volume",
+      "command": "{python}",
+      "args": [
+        "-X",
+        "utf8",
+        "-B",
+        "{tests}\\run_cpp_test.py",
+        "test_session_channel_volume.cpp"
+      ],
+      "needs": [
+        "python",
+        "compiler"
+      ],
+      "timeout": 300,
+      "expected": 0
+    },
+    {
+      "id": "test-channel-state",
+      "command": "{python}",
+      "args": [
+        "-X",
+        "utf8",
+        "-B",
+        "{tests}\\run_cpp_test.py",
+        "test_channel_state.cpp"
+      ],
+      "needs": [
+        "python",
+        "compiler"
+      ],
+      "timeout": 300,
+      "expected": 0
+    },
+    {
+      "id": "test-forced-stop",
+      "command": "{python}",
+      "args": [
+        "-X",
+        "utf8",
+        "-B",
+        "{tests}\\test_forced_stop.py"
+      ],
+      "needs": [
+        "python"
+      ],
+      "timeout": 60,
+      "expected": 0
+    },
+    {
+      "id": "test-first-start-mark",
+      "command": "{python}",
+      "args": [
+        "-X",
+        "utf8",
+        "-B",
+        "{tests}\\run_cpp_test.py",
+        "test_first_start_mark.cpp"
+      ],
+      "needs": [
+        "python",
+        "compiler"
+      ],
+      "timeout": 300,
+      "expected": 0
+    },
+    {
+      "id": "test-ezs013-current",
+      "command": "{python}",
+      "args": [
+        "-X",
+        "utf8",
+        "-B",
+        "{tests}\\test_ezs013_current.py"
+      ],
+      "needs": [
+        "python",
+        "compiler"
+      ],
+      "timeout": 300,
+      "expected": 0
+    },
+    {
+      "id": "test-public-dsp-worker",
+      "command": "{python}",
+      "args": [
+        "-X",
+        "utf8",
+        "-B",
+        "{tests}\\test_public_dsp_worker.py"
+      ],
+      "needs": [
+        "python",
+        "compiler"
+      ],
+      "timeout": 300,
+      "expected": 0
+    },
+    {
+      "id": "test-preset-read",
+      "command": "{python}",
+      "args": [
+        "-X",
+        "utf8",
+        "-B",
+        "{tests}\\test_preset_read.py"
+      ],
+      "needs": [
+        "python",
+        "compiler"
+      ],
+      "timeout": 70,
+      "expected": 0
+    },
+    {
+      "id": "test-public-scan",
+      "skip": true,
+      "needs": [
+        "full repository"
+      ],
+      "reason": "checks the scanner of the source export, which is not in the released source; runs on the full repository before each export"
+    },
+    {
+      "id": "test-reviewed-names",
+      "command": "{python}",
+      "args": [
+        "-X",
+        "utf8",
+        "-B",
+        "{tests}\\test_reviewed_names.py"
+      ],
+      "needs": [
+        "python"
+      ],
+      "timeout": 300,
+      "expected": 0
+    },
+    {
+      "id": "test-update-image-libs",
+      "command": "{python}",
+      "args": [
+        "-X",
+        "utf8",
+        "-B",
+        "{tests}\\test_update_image_libs.py"
+      ],
+      "needs": [
+        "python"
+      ],
+      "timeout": 120,
+      "expected": 0
+    },
+    {
+      "id": "test-clean-fxsound",
+      "command": "{python}",
+      "args": [
+        "-X",
+        "utf8",
+        "-B",
+        "{tests}\\test_clean_fxsound.py"
+      ],
+      "needs": [
+        "python"
+      ],
+      "timeout": 120,
+      "expected": 0
+    },
+    {
+      "id": "test-public-repair-e",
+      "command": "{python}",
+      "args": [
+        "-X",
+        "utf8",
+        "-B",
+        "{tests}\\test_public_repair_e.py"
+      ],
+      "needs": [
+        "python",
+        "compiler"
+      ],
+      "timeout": 300,
+      "expected": 0
+    },
+    {
+      "id": "test-public-repair-f",
+      "command": "{python}",
+      "args": [
+        "-X",
+        "utf8",
+        "-B",
+        "{tests}\\test_public_repair_f.py"
+      ],
+      "needs": [
+        "python",
+        "compiler"
+      ],
+      "timeout": 300,
+      "expected": 0
+    },
+    {
+      "id": "hotkeys",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "{tests}/hotkeys/Verify-Hotkeys.ps1",
+        "-OutDir",
+        "{work}/hotkeys"
+      ],
+      "needs": [
+        "compiler"
+      ],
+      "timeout": 600,
+      "expected": 0,
+      "note": "fake registrations; --hooks installs two foreground-event hooks, registers no hotkey"
+    },
+    {
+      "id": "test-ezs013-contract",
+      "skip": true,
+      "needs": [
+        "baseline"
+      ],
+      "reason": "its old-source half needs a source tree that no longer exists; row test-ezs013-current runs the current-source half"
+    },
+    {
+      "id": "test-ezs013-job4",
+      "skip": true,
+      "needs": [
+        "baseline"
+      ],
+      "reason": "its old-source half needs source trees that no longer exist; row test-ezs013-current runs the current-source half"
+    },
+    {
+      "id": "route-hardware",
+      "skip": true,
+      "needs": [
+        "hardware"
+      ],
+      "reason": "checks that a picked equalizer output gets sound on real hardware with the FxSound driver; row output-check covers the output list offline"
+    },
+    {
+      "id": "silent-session",
+      "skip": true,
+      "needs": [
+        "hardware"
+      ],
+      "reason": "Public has no session-gain or session-mute command; manual: tests/public/run_public.py, the slider row and the mute row"
+    },
+    {
+      "id": "dsp-set-and-panel",
+      "skip": true,
+      "needs": [
+        "desktop"
+      ],
+      "reason": "dsp-set needs the control inbox, which Public does not have; panel is covered by row panel-window; manual: ezSound.exe --mixer panel-png mixer > mixer.png and look at it"
+    },
+    {
+      "id": "route-check-live",
+      "skip": true,
+      "needs": [
+        "hardware"
+      ],
+      "reason": "reads real Windows audio routes; manual: ezSound.exe --mixer route-check on a PC with a real output, expect ok true and changes_windows_default false"
+    }
+  ]
+}

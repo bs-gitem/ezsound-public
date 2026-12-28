@@ -1,0 +1,234 @@
+{
+  "schema": 1,
+  "theme_id": "forest-floor",
+  "character_id": "fox",
+  "character_name": "Forest Fox",
+  "palette_id": "default",
+  "palette_colors": [
+    "#402122",
+    "#BE4C27",
+    "#ED8033",
+    "#FFF0C8",
+    "#FFB021"
+  ],
+  "frame_size": [
+    16,
+    16
+  ],
+  "anchor": {
+    "point": [
+      8,
+      8
+    ],
+    "alignment": "center of character slot"
+  },
+  "atlas": {
+    "file": "atlas-16.png",
+    "size": [
+      80,
+      64
+    ],
+    "filter": "nearest",
+    "preview_file": "atlas-64.png",
+    "preview_scale": 4
+  },
+  "source_character": "characters/expansion/fox/character.json",
+  "source_palette_sheet": "characters/expansion/fox/sheet-16.png",
+  "event_help": {
+    "walk": "Fader movement, including flight and gliding on characters that move this way."
+  },
+  "author": "EZ Sound",
+  "licence": "AGPL-3.0",
+  "events": {
+    "idle": {
+      "label": "Brush sweep",
+      "description": "The tail brushes low, curls high and falls as the fox blinks.",
+      "playback": "loop_while_active",
+      "reduced_motion_frame": 0,
+      "preview": "idle.gif",
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "duration_ms": 420
+        },
+        {
+          "rect": [
+            16,
+            0,
+            16,
+            16
+          ],
+          "duration_ms": 270
+        },
+        {
+          "rect": [
+            32,
+            0,
+            16,
+            16
+          ],
+          "duration_ms": 170
+        },
+        {
+          "rect": [
+            48,
+            0,
+            16,
+            16
+          ],
+          "duration_ms": 320
+        }
+      ]
+    },
+    "walk": {
+      "label": "Pounce and land",
+      "description": "The fox coils, stretches in midair and catches itself on its front paws.",
+      "playback": "loop_while_active",
+      "reduced_motion_frame": 0,
+      "preview": "walk.gif",
+      "frames": [
+        {
+          "rect": [
+            0,
+            16,
+            16,
+            16
+          ],
+          "duration_ms": 120
+        },
+        {
+          "rect": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "duration_ms": 90
+        },
+        {
+          "rect": [
+            32,
+            16,
+            16,
+            16
+          ],
+          "duration_ms": 100
+        },
+        {
+          "rect": [
+            48,
+            16,
+            16,
+            16
+          ],
+          "duration_ms": 180
+        },
+        {
+          "rect": [
+            64,
+            16,
+            16,
+            16
+          ],
+          "duration_ms": 120
+        }
+      ]
+    },
+    "muted": {
+      "label": "Tail over nose",
+      "description": "The fox curls into its brush, then settles with its eyes closed.",
+      "playback": "once_then_hold",
+      "reduced_motion_frame": 3,
+      "preview": "muted.gif",
+      "frames": [
+        {
+          "rect": [
+            0,
+            32,
+            16,
+            16
+          ],
+          "duration_ms": 180
+        },
+        {
+          "rect": [
+            16,
+            32,
+            16,
+            16
+          ],
+          "duration_ms": 220
+        },
+        {
+          "rect": [
+            32,
+            32,
+            16,
+            16
+          ],
+          "duration_ms": 260
+        },
+        {
+          "rect": [
+            48,
+            32,
+            16,
+            16
+          ],
+          "duration_ms": 1000
+        }
+      ],
+      "hold_frame": 3
+    },
+    "clip": {
+      "label": "Raised hackles",
+      "description": "The tail bristles and the fox springs stiff-legged, then crouches.",
+      "playback": "loop_while_active",
+      "reduced_motion_frame": 0,
+      "preview": "clip.gif",
+      "frames": [
+        {
+          "rect": [
+            0,
+            48,
+            16,
+            16
+          ],
+          "duration_ms": 90
+        },
+        {
+          "rect": [
+            16,
+            48,
+            16,
+            16
+          ],
+          "duration_ms": 130
+        },
+        {
+          "rect": [
+            32,
+            48,
+            16,
+            16
+          ],
+          "duration_ms": 150
+        },
+        {
+          "rect": [
+            48,
+            48,
+            16,
+            16
+          ],
+          "duration_ms": 310
+        }
+      ]
+    }
+  }
+}

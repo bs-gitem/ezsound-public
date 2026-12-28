@@ -1,0 +1,25 @@
+name: Build EZ Sound for Windows
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and stage
+        shell: pwsh
+        run: ./scripts/build.ps1
+      - name: Verify portable package
+        shell: pwsh
+        run: python tests/portable.py dist/ezSound
+      - name: Zip distribution
+        shell: pwsh
+        run: Compress-Archive dist/ezSound ezSound-Windows-x64.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ezSound-Windows-x64
+          path: ezSound-Windows-x64.zip

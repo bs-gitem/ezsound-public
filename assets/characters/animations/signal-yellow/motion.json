@@ -1,0 +1,243 @@
+{
+  "schema": 1,
+  "theme_id": "signal-yellow",
+  "character_id": "bee",
+  "character_name": "Signal Bee",
+  "palette_id": "default",
+  "palette_colors": [
+    "#25252B",
+    "#BD8C27",
+    "#FDD84F",
+    "#FFF3D4",
+    "#FF794C"
+  ],
+  "frame_size": [
+    16,
+    16
+  ],
+  "anchor": {
+    "point": [
+      8,
+      8
+    ],
+    "alignment": "center of character slot"
+  },
+  "atlas": {
+    "file": "atlas-16.png",
+    "size": [
+      80,
+      64
+    ],
+    "filter": "nearest",
+    "preview_file": "atlas-64.png",
+    "preview_scale": 4
+  },
+  "source_character": "characters/expansion/bee/character.json",
+  "source_palette_sheet": "characters/expansion/bee/sheet-16.png",
+  "event_help": {
+    "walk": "Fader movement, including flight and gliding on characters that move this way."
+  },
+  "author": "EZ Sound",
+  "licence": "AGPL-3.0",
+  "events": {
+    "idle": {
+      "label": "Hover beat",
+      "description": "Two pale wings spread and sweep back above the round striped abdomen.",
+      "playback": "loop_while_active",
+      "reduced_motion_frame": 0,
+      "preview": "idle.gif",
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "duration_ms": 100
+        },
+        {
+          "rect": [
+            16,
+            0,
+            16,
+            16
+          ],
+          "duration_ms": 90
+        },
+        {
+          "rect": [
+            32,
+            0,
+            16,
+            16
+          ],
+          "duration_ms": 90
+        },
+        {
+          "rect": [
+            48,
+            0,
+            16,
+            16
+          ],
+          "duration_ms": 130
+        }
+      ]
+    },
+    "walk": {
+      "label": "Foraging arc",
+      "description": "The bee climbs, glides across the crest and dips into a low pass.",
+      "playback": "loop_while_active",
+      "reduced_motion_frame": 0,
+      "preview": "walk.gif",
+      "frames": [
+        {
+          "rect": [
+            0,
+            16,
+            16,
+            16
+          ],
+          "duration_ms": 110
+        },
+        {
+          "rect": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "duration_ms": 100
+        },
+        {
+          "rect": [
+            32,
+            16,
+            16,
+            16
+          ],
+          "duration_ms": 120
+        },
+        {
+          "rect": [
+            48,
+            16,
+            16,
+            16
+          ],
+          "duration_ms": 100
+        },
+        {
+          "rect": [
+            64,
+            16,
+            16,
+            16
+          ],
+          "duration_ms": 150
+        }
+      ]
+    },
+    "muted": {
+      "label": "Touch down",
+      "description": "The bee descends, extends its feet and rests with folded wings.",
+      "playback": "once_then_hold",
+      "reduced_motion_frame": 3,
+      "preview": "muted.gif",
+      "frames": [
+        {
+          "rect": [
+            0,
+            32,
+            16,
+            16
+          ],
+          "duration_ms": 140
+        },
+        {
+          "rect": [
+            16,
+            32,
+            16,
+            16
+          ],
+          "duration_ms": 180
+        },
+        {
+          "rect": [
+            32,
+            32,
+            16,
+            16
+          ],
+          "duration_ms": 240
+        },
+        {
+          "rect": [
+            48,
+            32,
+            16,
+            16
+          ],
+          "duration_ms": 1000
+        }
+      ],
+      "hold_frame": 3
+    },
+    "clip": {
+      "label": "Startled zigzag",
+      "description": "The bee flares an orange stinger and darts between two sharp turns.",
+      "playback": "loop_while_active",
+      "reduced_motion_frame": 0,
+      "preview": "clip.gif",
+      "frames": [
+        {
+          "rect": [
+            0,
+            48,
+            16,
+            16
+          ],
+          "duration_ms": 80
+        },
+        {
+          "rect": [
+            16,
+            48,
+            16,
+            16
+          ],
+          "duration_ms": 90
+        },
+        {
+          "rect": [
+            32,
+            48,
+            16,
+            16
+          ],
+          "duration_ms": 90
+        },
+        {
+          "rect": [
+            48,
+            48,
+            16,
+            16
+          ],
+          "duration_ms": 100
+        },
+        {
+          "rect": [
+            64,
+            48,
+            16,
+            16
+          ],
+          "duration_ms": 240
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,55 @@
+name: Bug report
+description: Tell me about a problem with EZ Sound Public.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report is public, so take private data out of your text, logs, and screenshots.
+        If it is a security problem, use **Report a vulnerability** in the repository's **Security** tab.
+  - type: input
+    id: ez-sound-version
+    attributes:
+      label: EZ Sound version
+      placeholder: "0.4.0"
+    validations:
+      required: true
+  - type: input
+    id: windows-version
+    attributes:
+      label: Windows version
+      description: Include the version and build number if you know them.
+    validations:
+      required: true
+  - type: dropdown
+    id: equalizer
+    attributes:
+      label: Did the problem involve the equalizer?
+      options:
+        - "Yes"
+        - "No"
+        - "Unsure"
+  - type: input
+    id: fxsound-version
+    attributes:
+      label: FxSound driver or app version
+      description: Fill this in if the problem involves the equalizer and you know the version.
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to see the problem
+      description: List the apps and channels involved if they help show the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened?
+      description: Include any error message. Take out private details.
+    validations:
+      required: true

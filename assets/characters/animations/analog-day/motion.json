@@ -1,0 +1,226 @@
+{
+  "schema": 1,
+  "theme_id": "analog-day",
+  "character_id": "automaton",
+  "character_name": "Tape Automaton",
+  "palette_id": "day",
+  "palette_colors": [
+    "#35242A",
+    "#7E4B45",
+    "#BD7938",
+    "#F1BD70",
+    "#A13E54",
+    "#FFECC7"
+  ],
+  "frame_size": [
+    16,
+    16
+  ],
+  "anchor": {
+    "point": [
+      8,
+      8
+    ],
+    "alignment": "center of character slot"
+  },
+  "atlas": {
+    "file": "atlas-16.png",
+    "size": [
+      64,
+      64
+    ],
+    "filter": "nearest",
+    "preview_file": "atlas-64.png",
+    "preview_scale": 4
+  },
+  "source_character": "characters/automaton/character.json",
+  "source_palette_sheet": "characters/automaton/sheet-16-day.png",
+  "event_help": {
+    "walk": "Fader movement, including flight and gliding on characters that move this way."
+  },
+  "author": "EZ Sound",
+  "licence": "AGPL-3.0",
+  "events": {
+    "idle": {
+      "label": "Day reel thread",
+      "description": "Both reels advance together while the feed arm pulses through its travel.",
+      "playback": "loop_while_active",
+      "reduced_motion_frame": 0,
+      "preview": "idle.gif",
+      "frames": [
+        {
+          "rect": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "duration_ms": 390
+        },
+        {
+          "rect": [
+            16,
+            0,
+            16,
+            16
+          ],
+          "duration_ms": 160
+        },
+        {
+          "rect": [
+            32,
+            0,
+            16,
+            16
+          ],
+          "duration_ms": 170
+        },
+        {
+          "rect": [
+            48,
+            0,
+            16,
+            16
+          ],
+          "duration_ms": 360
+        }
+      ]
+    },
+    "walk": {
+      "label": "Twin-reel stomp",
+      "description": "Each heavy boot plants flat before the other starts its swing.",
+      "playback": "loop_while_active",
+      "reduced_motion_frame": 0,
+      "preview": "walk.gif",
+      "frames": [
+        {
+          "rect": [
+            0,
+            16,
+            16,
+            16
+          ],
+          "duration_ms": 140
+        },
+        {
+          "rect": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "duration_ms": 160
+        },
+        {
+          "rect": [
+            32,
+            16,
+            16,
+            16
+          ],
+          "duration_ms": 140
+        },
+        {
+          "rect": [
+            48,
+            16,
+            16,
+            16
+          ],
+          "duration_ms": 190
+        }
+      ]
+    },
+    "muted": {
+      "label": "Synchronised reel brakes",
+      "description": "Both reel brakes catch together and the raised lever settles.",
+      "playback": "once_then_hold",
+      "reduced_motion_frame": 2,
+      "preview": "muted.gif",
+      "frames": [
+        {
+          "rect": [
+            0,
+            32,
+            16,
+            16
+          ],
+          "duration_ms": 160
+        },
+        {
+          "rect": [
+            16,
+            32,
+            16,
+            16
+          ],
+          "duration_ms": 230
+        },
+        {
+          "rect": [
+            32,
+            32,
+            16,
+            16
+          ],
+          "duration_ms": 670
+        },
+        {
+          "rect": [
+            48,
+            32,
+            16,
+            16
+          ],
+          "duration_ms": 200
+        }
+      ],
+      "hold_frame": 2
+    },
+    "clip": {
+      "label": "Loose tape loop",
+      "description": "A short tape loop flips outward and rolls back onto the reel.",
+      "playback": "loop_while_active",
+      "reduced_motion_frame": 0,
+      "preview": "clip.gif",
+      "frames": [
+        {
+          "rect": [
+            0,
+            48,
+            16,
+            16
+          ],
+          "duration_ms": 90
+        },
+        {
+          "rect": [
+            16,
+            48,
+            16,
+            16
+          ],
+          "duration_ms": 120
+        },
+        {
+          "rect": [
+            32,
+            48,
+            16,
+            16
+          ],
+          "duration_ms": 140
+        },
+        {
+          "rect": [
+            48,
+            48,
+            16,
+            16
+          ],
+          "duration_ms": 160
+        }
+      ]
+    }
+  }
+}
