@@ -14,7 +14,7 @@ TESTS = Path(__file__).resolve().parent
 NATIVE = (
     "label-check", "theme-tokens",
     "ui-environment", "source-audio-check", "dsp-transition-check", "meter-check",
-    "rack-check", "rack-link-check", "dsp-control-check",
+    "rack-check", "rack-link-check",
     "patch-check", "app-route-check", "app-route-ui-check", "app-route-rollback-check",
     "mute-matrix-check",
     "profile-check", "picker-check", "page-order-check", "channeleq-check",

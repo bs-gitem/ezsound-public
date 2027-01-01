@@ -23,3 +23,39 @@ jobs:
         with:
           name: ezSound-Windows-x64
           path: ezSound-Windows-x64.zip
+      - name: Verify and install Inno Setup
+        shell: pwsh
+        run: |
+          $setup = Join-Path $env:RUNNER_TEMP 'innosetup-7.1.1-x64.exe'
+          $folder = Join-Path $env:RUNNER_TEMP 'inno-7.1.1'
+          Invoke-WebRequest -Uri 'https://github.com/jrsoftware/issrc/releases/download/is-7_1_1/innosetup-7.1.1-x64.exe' -OutFile $setup -TimeoutSec 90
+          if ((Get-FileHash -LiteralPath $setup -Algorithm SHA256).Hash -ne '8a5a6711c3766a6e5fb74f280ba0e3551e719ce94538d901fdbd1f8f9920b3f0') {
+            throw 'Inno Setup SHA-256 mismatch'
+          }
+          $process = Start-Process -FilePath $setup -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART',"/DIR=`"$folder`"" -PassThru
+          if (!$process.WaitForExit(120000)) { throw 'Inno Setup installation timed out' }
+          if ($process.ExitCode -ne 0) { throw "Inno Setup exit code $($process.ExitCode)" }
+      - name: Build the Public installer
+        shell: pwsh
+        run: ./scripts/build_installer.ps1 -Package dist/ezSound -Output dist/installer -Compiler (Join-Path $env:RUNNER_TEMP 'inno-7.1.1/ISCC.exe')
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EZSound-installer-x64
+          path: |
+            dist/installer/EZSound-Setup-*.exe
+            dist/installer/EZSound-Setup-*.exe.sha256
+          if-no-files-found: error
+
+  clean-install:
+    needs: windows
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: EZSound-installer-x64
+          path: installer-artifact
+      - name: Test install, update, close and uninstall
+        shell: pwsh
+        run: ./tests/release/clean-install.ps1 -Artifact installer-artifact -Version 0.4.1 -Work (Join-Path $env:RUNNER_TEMP 'ezsound-clean-install')

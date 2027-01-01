@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.1
+
+- Use Tab and Shift+Tab to move between the guide buttons and the controls in the main window.
+- Returning from the guide puts keyboard focus back on the last control when it is available.
+- The equalizer instructions now name the button to turn it on.
+
 ## 0.4.0
 
 This is the first public release of EZ Sound.

@@ -487,7 +487,7 @@ class DspStudioTab final : public Component, private Timer {
         String text = note.isNotEmpty() ? note
                      : !on && outputProblem.isNotEmpty() ? outputProblem
                      : !on && equalizerOutput.comboBox().getSelectedId() == 0 ? String("Choose an output device to get started.")
-                     : !on ? "Select " + power.getButtonText() + " to turn it on."
+                     : !on ? "The equalizer is off. Select the " + power.getButtonText().quoted() + " button to turn it on."
                      : processing ? "Changing your sound on " + FxController::getInstance().getOutputName()
                      : String("Play sound in an app to check the equalizer.");
         const bool missingFxSound = !ownAudioOwnsPower() && note != closeFxSoundMessage && view != nullptr && allowLivePlayback &&

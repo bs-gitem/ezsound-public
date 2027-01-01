@@ -43,6 +43,14 @@
 #pragma comment(lib,"comctl32.lib")
 
 namespace ez {
+inline bool strictOffline() {
+    const auto args = juce::JUCEApplicationBase::getCommandLineParameterArray();
+    const auto mode = args[0];
+    const bool check = mode == "--mixer" || mode == "--startup-check" || mode == "--self-test"
+        || mode == "--isolated-panel-window" || (mode == "--minimized" && args[1] == "--isolated-panel-window");
+    return check && juce::SystemStats::getEnvironmentVariable("EZSOUND_STRICT_OFFLINE", {}) == "1";
+}
+
 inline constexpr std::array<const char*, 5> ezs041FocusOrder{
     "titleBar", "topBar", "rail", "page", "document"
 };
@@ -272,7 +280,7 @@ class Console final : public Component, private Timer, private ListBoxModel {
         startWithWindows.setName("start-with-windows");
         startWithWindows.setTitle("Start EZ Sound with Windows, minimized");
         startWithWindows.setTooltip("Start EZ Sound minimized when you sign in to Windows");
-        if (SystemStats::getEnvironmentVariable("EZSOUND_STRICT_OFFLINE", {}) == "1") {
+        if (strictOffline()) {
             startWithWindows.setEnabled(false);
         } else {
             startWithWindows.setToggleState(FxController::getInstance().isLaunchOnStartup(),dontSendNotification);
@@ -808,13 +816,13 @@ private:
     juce::Point<int> guideReturnView;
     void setupGuide() {
         addChildComponent(guide);
+        guide.setExplicitFocusOrder(3);
         guide.reveal=[this](int step){return showGuideTargets(step);};
         guide.focusHome=[this]{
-            if (page==3) railView.button(shell::Rail::enhancer).grabKeyboardFocus();
-            else focusMixer();
+            railView.button(page).grabKeyboardFocus();
         };
         guide.onClosed=[this]{
-            if (guideReturnPage!=4 && page!=guideReturnPage) selectPage(guideReturnPage);
+            if (page!=guideReturnPage) selectPage(guideReturnPage);
             rackViewport.setViewPosition(guideReturnView);
         };
         appSettingsPage.onShowGuide=[this]{
@@ -1078,7 +1086,7 @@ private:
 public:
     explicit Console(StringArray mockCommand={},bool readAudio=true,bool rememberAppearance=false,bool modern=false)
          :
-          discoverAudio(readAudio && SystemStats::getEnvironmentVariable("EZSOUND_STRICT_OFFLINE", {}) != "1"),
+          discoverAudio(readAudio && !strictOffline()),
         // The constructor argument stays available to the offline callers.
           ezs041(modern || rememberAppearance) {
         (void)mockCommand;

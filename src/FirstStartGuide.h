@@ -11,7 +11,7 @@
 // resized().
 namespace ez::tour {
 
-class FirstStartGuide final : public juce::Component, private juce::FocusChangeListener, private juce::Timer {
+class FirstStartGuide final : public juce::Component, private juce::Timer {
 public:
     static constexpr int stepCount = 5;
     // A control of a step, and the words the window draws at it now. The step text quotes those words.
@@ -31,7 +31,7 @@ public:
     FirstStartGuide() {
         setTitle("Getting started guide");
         setInterceptsMouseClicks(false, true);
-        setFocusContainerType(FocusContainerType::keyboardFocusContainer);
+        // Share the window's Tab order so the controls behind the guide stay reachable.
         addAndMakeVisible(card);
         for (auto* label : {&heading, &body}) {
             label->setJustificationType(juce::Justification::topLeft);
@@ -54,7 +54,6 @@ public:
         skip.onClick = [this] { close(); };
         setVisible(false);
     }
-    ~FirstStartGuide() override { juce::Desktop::getInstance().removeFocusChangeListener(this); }
 
     // Call once at start, before EZ Sound writes anything. An empty folder means an offline run: it stays closed.
     void begin(const juce::File& dataFolder) {
@@ -83,7 +82,6 @@ public:
         if (auto* parent = getParentComponent()) setBounds(parent->getLocalBounds());
         setVisible(true);
         toFront(false);
-        juce::Desktop::getInstance().addFocusChangeListener(this);
         startTimerHz(4);
         showStep(index);
         focusPrimary();
@@ -218,7 +216,7 @@ private:
             text = "Play sound in an app. Look for it under " + first + ". Keep the sound playing.";
         } else if (step == 1) {
             title = "Move an app";
-            text = "Drag the app to the " + first + " channel. Scroll down to find the app if needed.";
+            text = "Drag the app to the " + first + " channel. Or select Move to on the app's row and choose that channel.";
         } else if (step == 2) {
             title = "Set the level";
             text = "Move the slider under " + first + " to change the volume. " + second
@@ -226,8 +224,8 @@ private:
         } else if (step == 3) {
             title = "Hear the equalizer";
             text = "Open " + first + ". If shown, select Install the FxSound driver and follow the prompts. "
-                   "Use Choose output to pick your speakers or headphones. Select Equalizer off to turn it on, "
-                   "then pick a preset under Playback.";
+                   "Use Choose output to pick your speakers or headphones. The equalizer is off at first. "
+                   "Select the \"Equalizer off\" button to turn it on. Then pick a preset under Playback.";
         } else {
             title = "Close";
             text = "Select Done to finish. Use X to close EZ Sound when you are ready. To see this guide again, "
@@ -278,7 +276,7 @@ private:
         bool found = false;
         if (step == 3) {
             // Leave the driver button, output list, power and Playback row clear at the top of the page.
-            chosen = juce::Rectangle<int>(room.getRight() - 479, room.getBottom() - 222, 479, 222)
+            chosen = juce::Rectangle<int>(room.getRight() - 479, room.getBottom() - 238, 479, 238)
                 .constrainedWithin(room);
             found = true;
         }
@@ -311,32 +309,20 @@ private:
     }
     void close() {
         if (!isVisible()) return;
-        juce::Desktop::getInstance().removeFocusChangeListener(this);
         stopTimer();
         setVisible(false);
         const juce::Component::SafePointer<juce::Component> to(returnFocus);
         if (onClosed) onClosed();
-        // The window itself is no control: Tab cannot leave it.
-        if (to != nullptr && to != getTopLevelComponent() && to->isShowing()) {
+        if (to != nullptr && to != getTopLevelComponent() && to->isShowing()
+            && to->isEnabled() && to->getWantsKeyboardFocus()) {
             to->grabKeyboardFocus();
-            return;
+            if (to->hasKeyboardFocus(true)) return;
         }
-        if (auto* parent = getParentComponent()) parent->grabKeyboardFocus();
         if (focusHome) focusHome();
     }
     void focusPrimary() {
         auto& primary = step == stepCount - 1 ? done : next;
         if (primary.isShowing()) primary.grabKeyboardFocus();
-    }
-    // Keeps the keyboard in the guide, also when the window gets focus again.
-    void globalFocusChanged(juce::Component* focused) override {
-        if (focused == nullptr || focused == this || isParentOf(focused)
-            || focused->getTopLevelComponent() != getTopLevelComponent()) return;
-        juce::MessageManager::callAsync([safe = juce::Component::SafePointer<FirstStartGuide>(this)] {
-            if (safe == nullptr || !safe->isVisible()) return;
-            auto* now = juce::Component::getCurrentlyFocusedComponent();
-            if (now != nullptr && !safe->isParentOf(now)) safe->focusPrimary();
-        });
     }
 
     FirstStartMark mark{std::filesystem::path{}};

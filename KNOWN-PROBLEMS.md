@@ -21,7 +21,7 @@ Find the message on the **Sound Enhancer** page.
 - **Another audio processor is running. DSP stays off.** Quit the other audio processing program.
 - **Check that the FxSound playback device is enabled, then try the equalizer again.** Turn on that device in Windows sound settings.
 
-Then select **Equalizer off** to try again. You can keep using **Mixer** while you work on the equalizer.
+The equalizer is off. Select the **Equalizer off** button to turn it on and try again. You can keep using **Mixer** while you work on the equalizer.
 
 ## Your output did not come back
 
@@ -64,6 +64,10 @@ EZ Sound loads its own image files from its own folder and has no image picker. 
 
 Windows SmartScreen can warn you about unsigned programs. EZ Sound and its installer are not signed. Read the [SmartScreen section](README.md#windows-smartscreen-warning) before you run the installer.
 
+## Updates replace program folders
+
+An update replaces the `assets` and `Factsoft` folders under the EZ Sound program folder, so keep your own files elsewhere.
+
 ## The installer or uninstaller says that EZ Sound is still running
 
 EZ Sound can be waiting for you in a box named **Unsaved mixer changes**. Answer the box, close EZ Sound with the main window’s **X**, then try again.
@@ -97,7 +101,7 @@ The uninstaller removes this entry for every signed-in user. If a copy of EZ Sou
 
 ## Check the download
 
-Open Windows PowerShell in your download folder. Run `Get-FileHash .\EZSound-Setup-0.4.0.exe -Algorithm SHA256`. Compare the result with the value in the `.sha256` file. Letter case does not matter. A match checks that the download matches the checksum. Get both files from the project's release page.
+Open Windows PowerShell in your download folder. Run `Get-FileHash .\EZSound-Setup-0.4.1.exe -Algorithm SHA256`. Compare the result with the value in the `.sha256` file. Letter case does not matter. A match checks that the download matches the checksum. Get both files from the project's release page.
 
 ## Driver and output changes
 

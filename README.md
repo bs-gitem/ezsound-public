@@ -9,7 +9,7 @@ I made EZ Sound so I could turn down several Windows apps with one slider. Group
 
 ## Install
 
-1. From [Releases](https://github.com/bs-gitem/ezsound-public/releases), download `EZSound-Setup-0.4.0.exe` and its `.sha256` file.
+1. From [Releases](https://github.com/bs-gitem/ezsound-public/releases), download `EZSound-Setup-0.4.1.exe` and its `.sha256` file.
 2. [Check the download](KNOWN-PROBLEMS.md#check-the-download).
 3. Run Setup and accept the Windows prompt. Open **EZ Sound** from the Start menu.
 
@@ -17,7 +17,7 @@ Setup puts EZ Sound in the `EZ Sound` folder under Program Files.
 
 ### Windows SmartScreen warning
 
-EZ Sound is not signed yet. After this first release I plan to apply for free code signing through SignPath Foundation. They decide if they accept it.
+Windows SmartScreen may show a warning when you run Setup. See the [Code signing policy](#code-signing-policy).
 
 ## First use
 
@@ -33,7 +33,7 @@ The first time you open EZ Sound with fresh settings, a guide opens. Use **Next*
 
 1. Open **Sound Enhancer**. If you see **Install the FxSound driver**, select it and follow the Windows prompts. Restart if EZ Sound asks you to.
 2. Open **Choose output** and pick your speakers or headphones. If you already picked an output, the list shows its name.
-3. Select **Equalizer off** to turn it on. With sound playing, pick a preset in **Playback** to hear the change. Select **Equalizer on** to turn it off.
+3. The equalizer is off. Select the **Equalizer off** button to turn it on. With sound playing, pick a preset in **Playback** to hear the change. Select **Equalizer on** to turn it off.
 
 ![Sound Enhancer with Playback, Effects and the equalizer](docs/images/sound-enhancer.png)
 
@@ -52,6 +52,13 @@ Open Windows **Settings**, then **Apps**. Find **EZ Sound** in the installed app
 The mixer uses the Windows audio controls on your PC. EZ Sound saves assignments, settings, presets and recovery records locally. The records can include program paths and Windows audio session and output IDs. See [Local files and settings](KNOWN-PROBLEMS.md#local-files-and-settings).
 
 The EZ Sound app code has no automatic update check or code that uploads app names, usage data or crash reports. This covers the app source. JUCE and the driver have their own code. The driver's **What is this?** link opens the FxSound website in your browser. Building from source can download dependencies.
+
+## Code signing policy
+
+EZ Sound is not signed yet. I plan to apply to SignPath Foundation for free code signing. They decide if they accept it.
+
+- Committer, reviewer and approver: [bs-gitem](https://github.com/bs-gitem)
+- Privacy: This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.
 
 ## Credits and license
 

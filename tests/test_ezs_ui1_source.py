@@ -3,6 +3,7 @@
 import ast
 from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
+import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -123,7 +124,7 @@ class MixerUiSourceTests(unittest.TestCase):
         self.assertNotIn("routing.add(endpoint_list_", view)
         self.assertIn("endpoint_list_.setVisible(false);", view)
         self.assertIn("Choose an output device to get started.", studio)
-        self.assertIn('"Select " + power.getButtonText() + " to turn it on."', studio)
+        self.assertIn('"The equalizer is off. Select the " + power.getButtonText().quoted() + " button to turn it on."', studio)
         self.assertIn('if (missingFxSound) text = installFxSound.statusText("FxSound is not installed.");', studio)
         self.assertIn("view->firstEffectsFit(scroller.getViewArea())", studio)
         self.assertIn("equalizerOutput.getX() == row.getX()", studio)
@@ -148,8 +149,14 @@ class MixerUiSourceTests(unittest.TestCase):
     def test_public_readme_has_release_and_issue_links_and_the_signing_notice(self):
         readme = source("public-docs/README.md")
         warning = readme.split("### Windows SmartScreen warning", 1)[1].split("## First use", 1)[0].strip()
-        self.assertEqual(warning, "EZ Sound is not signed yet. After this first release I plan to apply for free code "
-                                 "signing through SignPath Foundation. They decide if they accept it.")
+        self.assertIn("[Code signing policy](#code-signing-policy)", warning)
+        self.assertNotIn("SignPath Foundation", warning)
+        policy = readme.split("## Code signing policy", 1)[1].split("## ", 1)[0]
+        self.assertIn("EZ Sound is not signed yet. I plan to apply to SignPath Foundation for free code signing. "
+                      "They decide if they accept it.", policy)
+        self.assertIn("- Committer, reviewer and approver: [bs-gitem](https://github.com/bs-gitem)", policy)
+        self.assertIn("- Privacy: This program will not transfer any information to other networked systems unless "
+                      "specifically requested by the user or the person installing or operating it.", policy)
         self.assertIn("[Releases](https://github.com/bs-gitem/ezsound-public/releases)", readme)
         self.assertIn("[Issues](https://github.com/bs-gitem/ezsound-public/issues)", readme)
         self.assertNotIn("<!--", readme)
@@ -215,6 +222,51 @@ class MixerUiSourceTests(unittest.TestCase):
         self.assertLess(selection.rindex("pageMotion.show("), front)
         self.assertIn("addChildComponent(guide);", console)
         self.assertIn("setInterceptsMouseClicks(false, true);", source("src/FirstStartGuide.h"))
+
+    def test_guide_shares_window_tab_order_and_restores_focus(self):
+        guide = source("src/FirstStartGuide.h")
+        self.assertNotIn("keyboardFocusContainer", guide)
+        self.assertNotIn("FocusChangeListener", guide)
+        self.assertIn("for (auto* button : {&next, &done, &back, &skip})", guide)
+        self.assertIn("button->setExplicitFocusOrder(++order);", guide)
+        self.assertIn("returnFocus = juce::Component::getCurrentlyFocusedComponent();", guide)
+        for button in ("done", "skip"):
+            self.assertIn(f"{button}.onClick = [this] {{ close(); }};", guide)
+        close = guide.split("void close()", 1)[1].split("void focusPrimary()", 1)[0]
+        self.assertLess(close.index("setVisible(false);"), close.index("to->grabKeyboardFocus();"))
+        self.assertLess(close.index("if (onClosed) onClosed();"), close.index("to->grabKeyboardFocus();"))
+        self.assertIn("if (to->hasKeyboardFocus(true)) return;", close)
+        self.assertIn("if (focusHome) focusHome();", close)
+        console = edition_source("src/EZConsole.h")
+        self.assertIn("guide.setExplicitFocusOrder(3);", console)
+        self.assertIn("railView.button(page).grabKeyboardFocus();", console)
+        self.assertIn("select Move to on the app's row", guide)
+
+    def test_strict_offline_is_checked_only_for_test_modes(self):
+        for personal in (False, True):
+            with self.subTest(personal=personal):
+                console = edition_source("src/EZConsole.h", personal=personal)
+                helper = console.split("inline bool strictOffline()", 1)[1].split("\n}", 1)[0]
+                self.assertIn("JUCEApplicationBase::getCommandLineParameterArray()", helper)
+                self.assertIn("return check &&", helper)
+                self.assertEqual(console.count('"EZSOUND_STRICT_OFFLINE"'), 1)
+                self.assertEqual(set(re.findall(r'mode == "([^"]+)"', helper)),
+                                 {"--mixer", "--startup-check", "--self-test", "--isolated-panel-window", "--minimized"})
+                self.assertIn('(mode == "--minimized" && args[1] == "--isolated-panel-window")', helper)
+                self.assertIn("discoverAudio(readAudio && !strictOffline())", console)
+                self.assertIn("if (strictOffline()) {\n            startWithWindows.setEnabled(false);", console)
+
+    def test_public_review_omits_the_personal_dsp_control_check(self):
+        for personal in (False, True):
+            with self.subTest(personal=personal):
+                review = ast.parse(edition_source("tests/run_review.py", personal=personal))
+                native = next(node.value for node in review.body
+                              if isinstance(node, ast.Assign) and isinstance(node.targets[0], ast.Name)
+                              and node.targets[0].id == "NATIVE")
+                names = ast.literal_eval(native)
+                self.assertEqual("dsp-control-check" in names, personal)
+                self.assertIn("rack-check", names)
+                self.assertIn("rack-link-check", names)
 
     def test_guide_starts_with_play_and_drag(self):
         guide = source("src/FirstStartGuide.h")
