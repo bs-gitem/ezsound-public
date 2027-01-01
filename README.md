@@ -9,11 +9,15 @@ I made EZ Sound so I could turn down several Windows apps with one slider. Group
 
 ## Install
 
-1. From [Releases](https://github.com/bs-gitem/ezsound-public/releases), download `EZSound-Setup-0.4.1.exe` and its `.sha256` file.
-2. [Check the download](KNOWN-PROBLEMS.md#check-the-download).
-3. Run Setup and accept the Windows prompt. Open **EZ Sound** from the Start menu.
+1. From [Releases](https://github.com/bs-gitem/ezsound-public/releases), download `EZSound-Setup-0.4.1.exe`.
+2. Run Setup and accept the Windows prompt.
+3. Open **EZ Sound** from the Start menu.
 
 Setup puts EZ Sound in the `EZ Sound` folder under Program Files.
+
+### Optional: check the download
+
+You can [check that your download matches the published file](KNOWN-PROBLEMS.md#check-the-download).
 
 ### Windows SmartScreen warning
 
